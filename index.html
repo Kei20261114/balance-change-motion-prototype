@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>789 Balance-Change Motion References</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EDEAE4;color:#1F1B16;font-family:Inter,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:10;background:#1F1B16;color:#fff;padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.top h1{margin:0;font-size:17px;font-weight:800}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.top nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.12)}
+.top nav a:hover{background:rgba(255,255,255,.24)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px;display:flex;flex-direction:column;gap:28px}
+.intro{font-size:14px;line-height:1.6;color:#4A443C;margin:0}
+.opt{background:#F5F3EF;border-radius:18px;padding:32px 36px;display:flex;flex-direction:column;gap:22px;scroll-margin-top:80px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.badgeOpt{background:#1F1B16;color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:6px}
+.opt h2{margin:0;font-size:24px}
+.opt h3{margin:0;font-size:15px}
+.desc{margin:0;font-size:14px;color:#5B554D;line-height:1.55}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:24px}
+.cap{font-size:12px;font-weight:600;color:#6E675E}
+.col{display:flex;flex-direction:column;gap:6px}
+.hdr{height:68px;border-radius:14px;display:flex;align-items:center;gap:10px;padding:0 12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.logo{font-weight:900;font-size:12px;line-height:1.05;text-align:center}
+.pill{position:relative;display:flex;align-items:center;gap:6px;height:36px;padding:0 3px;border-radius:18px}
+.ico{width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+.plus{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center}
+.num{display:inline-flex;font-variant-numeric:tabular-nums;font-weight:800}
+.lnum{font-size:17px;color:#1A1A1A;min-width:92px}
+.rw{margin-left:auto;font-size:11px;font-weight:800;color:#fff;padding:6px 8px;border-radius:8px}
+.card{position:relative;height:150px;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.lbl{align-self:flex-start;font-size:11px;font-weight:700;color:#fff;padding:3px 8px;border-radius:6px}
+.bal{position:relative;display:flex;align-items:center;gap:8px;font-size:30px;font-weight:800}
+.sym{position:relative;display:inline-block;font-size:28px}
+.btns{display:flex;gap:10px;margin-top:auto}
+.btns span{flex:1;height:36px;border-radius:10px;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.ctl{display:flex;gap:10px}
+.ctl button{height:44px;padding:0 18px;border-radius:10px;border:0;background:#1F1B16;color:#fff;font-weight:700;font-size:14px}
+.ctl button:hover{background:#3a332b}
+.spec{background:#fff;border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;font-size:12.5px;line-height:1.55;color:#4A443C}
+.spec strong{display:block;color:#1F1B16;margin-bottom:4px}
+.fx{position:absolute;pointer-events:none}
+.clip{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+/* A */
+.cw{position:absolute;inset:0;display:block}
+.coin{position:absolute;inset:2px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF4B8,#F6C343 45%,#D38E16);box-shadow:inset 0 0 0 1.5px #C47F10;animation:coinIn 620ms cubic-bezier(.55,0,.8,.2) both}
+.coinL{animation-name:coinInL;animation-duration:720ms}
+@keyframes coinIn{0%{transform:translateY(90px) scale(.6);opacity:0}25%{opacity:1}85%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(0) scale(.3);opacity:0}}
+@keyframes coinInL{0%{transform:translateY(120px) scale(.6);opacity:0}25%{opacity:1}85%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(0) scale(.3);opacity:0}}
+.pop{animation:pop 420ms 520ms cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{40%{transform:scale(1.09)}100%{transform:scale(1)}}
+.gain{animation:gain 1100ms 450ms both}
+@keyframes gain{25%,60%{color:#E59A00;text-shadow:0 0 10px rgba(246,195,67,.9)}}
+.gainW{animation:gainW 1200ms 500ms both}
+@keyframes gainW{25%,60%{color:#FFE38A;text-shadow:0 0 12px rgba(255,214,90,.9)}}
+.glow{animation:glow 1400ms 500ms both}
+@keyframes glow{30%{box-shadow:0 0 0 3px rgba(255,214,90,.95),0 10px 34px rgba(246,195,67,.55)}}
+/* B */
+.shine{position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);animation:shine 700ms 120ms ease-out both}
+@keyframes shine{to{left:130%}}
+.tagUp{position:absolute;white-space:nowrap;font-size:12px;font-weight:800;color:#fff;background:#16A34A;padding:2px 8px;border-radius:10px;box-shadow:0 2px 6px rgba(22,163,74,.35);animation:tagUp 1300ms cubic-bezier(.2,.8,.3,1) both}
+@keyframes tagUp{0%{transform:translateY(14px) scale(.7);opacity:0}18%{transform:translateY(0) scale(1.05);opacity:1}30%{transform:translateY(0) scale(1)}75%{transform:translateY(-8px);opacity:1}100%{transform:translateY(-20px);opacity:0}}
+.gainG{animation:gainG 1000ms both}
+@keyframes gainG{15%,55%{color:#16A34A}}
+.bump{transform-origin:left center;animation:bump 520ms 80ms cubic-bezier(.3,1.6,.5,1) both}
+@keyframes bump{40%{transform:scale(1.07)}100%{transform:scale(1)}}
+/* C */
+.win{display:inline-block;height:1.2em;line-height:1.2em;overflow:hidden}
+.strip{display:flex;flex-direction:column;transition:transform 900ms cubic-bezier(.16,1,.3,1)}
+.cell{display:block;height:1.2em;text-align:center}
+.sep{line-height:1.2em}
+.sw{position:absolute;inset:0;display:block}
+.spark{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#FFC83D;box-shadow:0 0 6px #FFB800;animation:spark 650ms cubic-bezier(.2,.8,.3,1) both}
+@keyframes spark{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-26px) scale(.3);opacity:0}}
+.sparkL{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;animation-name:sparkL;animation-duration:800ms}
+@keyframes sparkL{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-44px) scale(.3);opacity:0}}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid #FFC83D;animation:ring 600ms ease-out both}
+@keyframes ring{0%{transform:scale(.8);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.flip{animation:flip 600ms ease-out}
+@keyframes flip{to{transform:rotateY(360deg)}}
+.okBadge{position:absolute;top:12px;right:12px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#FFD84D;color:#5A3B00;box-shadow:0 4px 12px rgba(0,0,0,.15);animation:okBadge 1800ms cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes okBadge{0%{transform:translateY(-10px) scale(.8);opacity:0}15%{transform:none;opacity:1}80%{opacity:1}100%{opacity:0}}
+@media (max-width:600px){.opt{padding:22px 16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>789 Balance-Change Motion References</h1>
+  <nav aria-label="Options"><a href="#optA">Option A</a><a href="#optB">Option B</a><a href="#optC">Option C</a></nav>
+</header>
+<main class="wrap">
+  <p class="intro">Reference motion for balance changes in 789bingo and 789games. Two places: ① the balance at the top of the Game Lobby, ② the balance card in the Account Center after a successful deposit. Animation plays on credits only — when the balance goes down, the number updates instantly with no animation. Use the buttons under each option to replay.</p>
+  <div id="opts"></div>
+</main>
+<script>
+const PLUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const MENU = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1B16" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h16"/></svg>';
+const OPTS = {
+  A: { title: 'Coin fly-in + count-up',
+    desc: 'Coins fly up into the ₱ icon; the pill gives a small bounce as they land, and the balance counts up from the old value to the new one. The strongest storytelling — players literally “see” the money arrive.',
+    spec: [['Timing (credit ≈ 1.4s)','Coins fly in 0–620ms, ease-in, 60ms stagger → pill bounce from 520ms → count-up 420–1220ms, easeOutCubic'],
+           ['Trigger','Credits only. When the balance goes down, the number updates instantly with no animation.'],
+           ['Account Center','Coins fly from the Deposit button into ₱, the card gets one gold edge glow, and the number flashes gold before settling']] },
+  B: { title: 'Delta bubble + shine sweep',
+    desc: 'The change amount appears as a small bubble (+500.00) that floats up from under the balance and fades, while a highlight sweeps across the pill and the number quickly counts to the new value. Lightweight and unambiguous — best for frequent balance changes.',
+    spec: [['Timing (credit ≈ 1.3s)','Bubble rises and fades 0–1300ms; shine sweeps 120–820ms; number counts 0–700ms, easeOutCubic, with a brief green tint'],
+           ['Trigger','Credits only. When the balance goes down, the number updates instantly with no animation.'],
+           ['Account Center','Larger gold “+₱1,000.00” bubble; one shine across the whole card + springy 1.07 scale on the number']] },
+  C: { title: 'Odometer roll + particle burst',
+    desc: 'Each digit rolls vertically on its own (ones place first, higher places follow, like a mechanical counter), while the ₱ icon flips once and bursts gold particles and a ring. The most “jackpot” feel and the best fit for the game tone.',
+    spec: [['Timing (credit ≈ 1.2s)','Each digit rolls 900ms, cubic-bezier(.16,1,.3,1), 45ms delay per place starting from the ones; icon Y-axis flip 600ms; ring + 8 particles 650ms'],
+           ['Trigger','Credits only. When the balance goes down, the number updates instantly with no animation.'],
+           ['Account Center','Particle radius grows to 44px; a “Deposit successful +₱1,000.00” badge pops in at top-right, holds ~1.5s, then fades']] }
+};
+const PROD = {
+  bingo: { name: '789bingo', hdrBg: '#fff', logo: '789<br>BINGO', logoC: '#D62E3A', menu: true, pillBg: '#fff', pillBd: '#F2B640', ico: '#E33B3B', plus: '#2DB34A', rw: '#8B3FD9',
+           cardBg: '#FFF6E2', cardBd: '2px solid #F3C56B', cardC: '#1F1B16', lbl: 'Account Balance', lblBg: '#E8383D', dep: '#EF4B4B', wd: '#4C5BF0', badgeBg: '#E8383D', badgeC: '#fff' },
+  games: { name: '789games', hdrBg: 'linear-gradient(180deg,#BFEFE3,#E4F8F1)', logo: '789<br>GAMES', logoC: '#1F8A5B', menu: false, pillBg: 'rgba(255,255,255,.9)', pillBd: '#8DB8FF', ico: '#3C7BF5', plus: '#8A63F0', rw: '#EE7F12',
+           cardBg: 'linear-gradient(135deg,#4C47F0,#8E5CF7)', cardBd: '0', cardC: '#fff', lbl: 'Available Balance', lblBg: '#F59E2B', dep: '#F2554B', wd: '#22B996', badgeBg: '#FFD84D', badgeC: '#5A3B00' }
+};
+const START = { lobby: { bingo: 58888, games: 49315.91 }, acct: { games: 49315.91, bingo: 58888 } };
+const fmt = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function lobbyHtml(o, k) {
+  const p = PROD[k];
+  return `<div class="col"><span class="cap">${p.name}</span>
+  <div class="hdr" style="background:${p.hdrBg}">${p.menu ? MENU : ''}<span class="logo" style="color:${p.logoC}">${p.logo}</span>
+    <div class="pill" data-el="pill" style="background:${p.pillBg};border:2px solid ${p.pillBd}">
+      <span class="ico" data-el="ico" style="background:${p.ico}">₱</span>
+      <span class="num lnum" data-el="num"></span>
+      <span class="plus" style="background:${p.plus}">${PLUS}</span>
+      <span class="clip" data-el="clip" aria-hidden="true"></span>
+      <span class="fx" data-el="fx" aria-hidden="true" style="left:3px;top:3px;width:26px;height:26px"></span>
+      <span class="fx" data-el="tag" aria-hidden="true" style="left:40px;top:38px"></span>
+    </div>
+    <span class="rw" style="background:${p.rw}">REWARDS</span></div></div>`;
+}
+function acctHtml(o, k) {
+  const p = PROD[k];
+  return `<div class="col"><span class="cap">${p.name}</span>
+  <div class="card" data-el="card" style="background:${p.cardBg};border:${p.cardBd};color:${p.cardC}">
+    <span class="clip" data-el="clip" aria-hidden="true"></span>
+    <span class="fx" data-el="badge" aria-hidden="true" style="inset:0"></span>
+    <span class="lbl" style="background:${p.lblBg}">${p.lbl}</span>
+    <div class="bal"><span class="sym" data-el="ico">₱<span class="fx" data-el="fx" aria-hidden="true" style="left:-6px;top:2px;width:30px;height:30px"></span></span>
+      <span class="num" data-el="num"></span>
+      <span class="fx" data-el="tag" aria-hidden="true" style="left:190px;top:-18px"></span></div>
+    <div class="btns"><span style="background:${p.dep}">Deposit</span><span style="background:${p.wd}">Withdraw</span></div>
+  </div></div>`;
+}
+function optHtml(o) {
+  const d = OPTS[o];
+  return `<section class="opt" id="opt${o}">
+    <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;gap:10px"><span class="badgeOpt">Option ${o}</span><h2>${d.title}</h2></div><p class="desc">${d.desc}</p></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><h3>① Game Lobby · Top balance (credit only)</h3>
+      <div class="grid2"><div data-w="${o}-lobby-bingo">${lobbyHtml(o, 'bingo')}</div><div data-w="${o}-lobby-games">${lobbyHtml(o, 'games')}</div></div>
+      <div class="ctl"><button type="button" data-o="${o}" data-g="lobby">Simulate credit +500</button></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><h3>② Account Center · Balance (credit on successful deposit only)</h3>
+      <div class="grid2"><div data-w="${o}-acct-games">${acctHtml(o, 'games')}</div><div data-w="${o}-acct-bingo">${acctHtml(o, 'bingo')}</div></div>
+      <div class="ctl"><button type="button" data-o="${o}" data-g="acct">Simulate deposit success +1,000</button></div></div>
+    <div class="spec">${d.spec.map(s => `<div><strong>${s[0]}</strong>${s[1]}</div>`).join('')}</div>
+  </section>`;
+}
+document.getElementById('opts').innerHTML = Object.keys(OPTS).map(optHtml).join('');
+document.getElementById('opts').style.cssText = 'display:flex;flex-direction:column;gap:28px';
+
+// widget state
+const W = {};
+document.querySelectorAll('[data-w]').forEach((root) => {
+  const [o, g, k] = root.dataset.w.split('-');
+  const el = {}; root.querySelectorAll('[data-el]').forEach((e) => { el[e.dataset.el] = e; });
+  const w = { o, g, k, el, val: START[g][k], target: START[g][k], raf: 0, tm: [] };
+  W[root.dataset.w] = w;
+  if (o === 'C') buildOdo(w); else el.num.textContent = fmt(w.val);
+});
+
+function buildOdo(w) {
+  const s = fmt(w.val);
+  w.el.num.innerHTML = s.split('').map((ch) => /\d/.test(ch)
+    ? `<span class="win"><span class="strip">${[0,1,2,3,4,5,6,7,8,9].map((z) => `<span class="cell">${z}</span>`).join('')}</span></span>`
+    : `<span class="sep">${ch}</span>`).join('');
+  setOdo(w, s);
+}
+function setOdo(w, s) {
+  if (w.el.num.children.length !== s.length) { w.val = Number(s.replace(/,/g, '')); return buildOdo(w); }
+  const n = s.replace(/\D/g, '').length; let i = 0;
+  [...w.el.num.children].forEach((c, idx) => {
+    const ch = s[idx];
+    if (/\d/.test(ch)) { const strip = c.firstChild; strip.style.transitionDelay = ((n - 1 - i) * 45) + 'ms'; strip.style.transform = `translateY(-${Number(ch) * 1.2}em)`; i++; }
+    else c.textContent = ch;
+  });
+}
+function restart(e, cls) { e.classList.remove(cls); void e.offsetWidth; e.classList.add(cls); }
+function later(w, ms, fn) { w.tm.push(setTimeout(fn, ms)); }
+function tween(w, dur) {
+  cancelAnimationFrame(w.raf);
+  const from = w.val, to = w.target, t0 = performance.now();
+  const step = (t) => {
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    w.val = from + (to - from) * e; w.el.num.textContent = fmt(w.val);
+    if (p < 1) w.raf = requestAnimationFrame(step);
+  };
+  w.raf = requestAnimationFrame(step);
+}
+const coins = (angles, cls, gap) => angles.map((a, i) => `<span class="cw" style="transform:rotate(${a}deg)"><span class="coin ${cls}" style="animation-delay:${i * gap}ms"></span></span>`).join('');
+const sparks = (cls) => '<span class="ring"></span>' + [0,45,90,135,180,225,270,315].map((r, i) => `<span class="sw" style="transform:rotate(${r}deg)"><span class="spark ${cls}" style="animation-delay:${(i % 2) * 60}ms"></span></span>`).join('');
+
+function fire(w, delta) {
+  w.tm.forEach(clearTimeout); w.tm = [];
+  w.target = Math.round((w.target + delta) * 100) / 100;
+  const { el, o, g } = w, acct = g === 'acct';
+  ['fx', 'tag', 'clip', 'badge'].forEach((k) => { if (el[k]) el[k].innerHTML = ''; });
+  if (o === 'A') {
+    el.fx.innerHTML = acct ? coins([-30, -10, -44, -20], 'coinL', 70) : coins([-40, -18, 4, -28, -8], '', 60);
+    if (acct) { restart(el.card, 'glow'); restart(el.num, PROD[w.k].cardC === '#fff' ? 'gainW' : 'gain'); later(w, 520, () => tween(w, 1000)); }
+    else { restart(el.pill, 'pop'); restart(el.num, 'gain'); later(w, 420, () => tween(w, 800)); }
+    later(w, acct ? 2000 : 1700, () => { el.fx.innerHTML = ''; });
+  } else if (o === 'B') {
+    el.clip.innerHTML = `<span class="shine"${acct ? ' style="animation-duration:900ms"' : ''}></span>`;
+    el.tag.innerHTML = acct
+      ? `<span class="tagUp" style="font-size:13px;${w.k === 'games' ? 'background:#FFD84D;color:#5A3B00' : ''}">+₱${fmt(delta)}</span>`
+      : `<span class="tagUp">+${fmt(delta)}</span>`;
+    restart(el.num, acct ? 'bump' : 'gainG');
+    tween(w, acct ? 900 : 700);
+    later(w, 1500, () => { el.clip.innerHTML = ''; el.tag.innerHTML = ''; });
+  } else {
+    el.fx.innerHTML = sparks(acct ? 'sparkL' : '');
+    restart(el.ico, 'flip');
+    if (acct) { const p = PROD[w.k]; el.badge.innerHTML = `<span class="okBadge" style="background:${p.badgeBg};color:${p.badgeC}">Deposit successful +₱${fmt(delta)}</span>`; }
+    w.val = w.target; setOdo(w, fmt(w.val));
+    later(w, acct ? 1900 : 1200, () => { el.fx.innerHTML = ''; if (el.badge) el.badge.innerHTML = ''; });
+  }
+}
+document.addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-o]'); if (!b) return;
+  const { o, g } = b.dataset;
+  Object.values(W).filter((w) => w.o === o && w.g === g).forEach((w) => fire(w, g === 'acct' ? 1000 : 500));
+});
+</script>
+</body>
+</html>
