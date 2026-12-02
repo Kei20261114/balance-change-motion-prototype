@@ -4,7 +4,7 @@
 
 在线预览：https://kei20261114.github.io/balance-change-motion-prototype/
 
-三种参考动效（只在加钱时播放）：
+三种参考动效（只在充值到账后、发起充值的页面无弹窗遮挡时播放）：
 
 - Option A · Coin fly-in + count-up
 - Option B · Delta bubble + shine sweep
