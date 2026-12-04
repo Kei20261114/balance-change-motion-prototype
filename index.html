@@ -41,6 +41,9 @@ button{font:inherit;cursor:pointer}
 .ctl{display:flex;gap:10px}
 .ctl button{height:44px;padding:0 18px;border-radius:10px;border:0;background:#1F1B16;color:#fff;font-weight:700;font-size:14px}
 .ctl button:hover{background:#3a332b}
+.ctl button.alt{background:#fff;color:#1F1B16;border:1px solid #CFC8BD}
+.ctl button.alt:hover{background:#F0ECE5}
+.ctl{flex-wrap:wrap}
 .spec{background:#fff;border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;font-size:12.5px;line-height:1.55;color:#4A443C}
 .spec strong{display:block;color:#1F1B16;margin-bottom:4px}
 .fx{position:absolute;pointer-events:none}
@@ -89,7 +92,8 @@ button{font:inherit;cursor:pointer}
 .cover[hidden]{display:none}
 .pop1{background:#fff;border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:#4A443C;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .pop1 strong{font-size:16px;color:#1F1B16}
-.pop1 button{margin-top:6px;height:40px;min-width:120px;border:0;border-radius:10px;background:#16A34A;color:#fff;font-weight:800}
+.pop1{max-width:300px;text-align:center}
+.pop1 button{margin-top:6px;height:40px;min-width:120px;border:0;border-radius:10px;background:#1F1B16;color:#fff;font-weight:800}
 @media (max-width:600px){.opt{padding:22px 16px}}
 </style>
 </head>
@@ -99,7 +103,7 @@ button{font:inherit;cursor:pointer}
   <nav aria-label="Options"><a href="#optA">Option A</a><a href="#optB">Option B</a><a href="#optC">Option C</a></nav>
 </header>
 <main class="wrap">
-  <p class="intro">Reference motion for a credited deposit in 789bingo and 789games. It plays on the page where the deposit started: ① the balance at the top of the Game Lobby, or ② the balance card in the Account Center. It never plays for other credits (wins, rewards) or decreases. It waits until no popup covers the balance: tap a button to simulate a successful deposit, then close the popup to see the animation.</p>
+  <p class="intro">Reference motion for a balance increase in 789bingo and 789games, in three places: ① the top balance in the Game Lobby, ② the balance card in the Account Center, ③ the balance on the Wallet page. It plays for any increase (deposit, win, reward) and never for a decrease. It only plays when the balance is clearly visible: if a popup or another page covers it, the number waits and the animation plays when the player comes back. Each place has two buttons: “+500 while visible” plays right away; “+500 behind a popup” opens a popup first, and the animation plays after you close it.</p>
   <div id="opts"></div>
 </main>
 <script>
@@ -109,26 +113,29 @@ const OPTS = {
   A: { title: 'Coin fly-in + count-up',
     desc: 'Coins fly up into the ₱ icon; the pill gives a small bounce as they land, and the balance counts up from the old value to the new one. The strongest storytelling — players literally “see” the money arrive.',
     spec: [['Timing (≈ 1.4s)','Coins fly in 0–620ms, ease-in, 60ms stagger → pill bounce from 520ms → count-up 420–1220ms, easeOutCubic'],
-           ['Trigger','Deposits only, on the page where the deposit started. Plays once the deposit popup is closed and the balance is clearly visible.'],
-           ['Account Center','Coins fly from the Deposit button into ₱, the card gets one gold edge glow, and the number flashes gold before settling']] },
+           ['Trigger','Any balance increase. Plays when the balance is clearly visible; if it is covered, plays when the player returns. No animation for decreases.'],
+           ['Account Center & Wallet','Coins fly from the Deposit button into ₱, the card gets one gold edge glow, and the number flashes gold before settling']] },
   B: { title: 'Delta bubble + shine sweep',
     desc: 'The change amount appears as a small bubble (+500.00) that floats up from under the balance and fades, while a highlight sweeps across the pill and the number quickly counts to the new value. The lightest and most direct of the three.',
     spec: [['Timing (≈ 1.3s)','Bubble rises and fades 0–1300ms; shine sweeps 120–820ms; number counts 0–700ms, easeOutCubic, with a brief green tint'],
-           ['Trigger','Deposits only, on the page where the deposit started. Plays once the deposit popup is closed and the balance is clearly visible.'],
-           ['Account Center','Larger gold “+₱1,000.00” bubble; one shine across the whole card + springy 1.07 scale on the number']] },
+           ['Trigger','Any balance increase. Plays when the balance is clearly visible; if it is covered, plays when the player returns. No animation for decreases.'],
+           ['Account Center & Wallet','Larger “+₱500.00” bubble; one shine across the whole card + springy 1.07 scale on the number']] },
   C: { title: 'Odometer roll + particle burst',
     desc: 'Each digit rolls vertically on its own (ones place first, higher places follow, like a mechanical counter), while the ₱ icon flips once and bursts gold particles and a ring. The most “jackpot” feel and the best fit for the game tone.',
     spec: [['Timing (≈ 1.2s)','Each digit rolls 900ms, cubic-bezier(.16,1,.3,1), 45ms delay per place starting from the ones; icon Y-axis flip 600ms; ring + 8 particles 650ms'],
-           ['Trigger','Deposits only, on the page where the deposit started. Plays once the deposit popup is closed and the balance is clearly visible.'],
-           ['Account Center','Particle radius grows to 44px; a “Deposit successful +₱1,000.00” badge pops in at top-right, holds ~1.5s, then fades']] }
+           ['Trigger','Any balance increase. Plays when the balance is clearly visible; if it is covered, plays when the player returns. No animation for decreases.'],
+           ['Account Center & Wallet','Particle radius grows to 44px; a “Balance +₱500.00” badge pops in at top-right, holds ~1.5s, then fades']] }
 };
 const PROD = {
   bingo: { name: '789bingo', hdrBg: '#fff', logo: '789<br>BINGO', logoC: '#D62E3A', menu: true, pillBg: '#fff', pillBd: '#F2B640', ico: '#E33B3B', plus: '#2DB34A', rw: '#8B3FD9',
-           cardBg: '#FFF6E2', cardBd: '2px solid #F3C56B', cardC: '#1F1B16', lbl: 'Account Balance', lblBg: '#E8383D', dep: '#EF4B4B', wd: '#4C5BF0', badgeBg: '#E8383D', badgeC: '#fff' },
+           cardBg: '#FFF6E2', cardBd: '2px solid #F3C56B', cardC: '#1F1B16', lbl: 'Account Balance', lblBg: '#E8383D', dep: '#EF4B4B', wd: '#4C5BF0', badgeBg: '#E8383D', badgeC: '#fff',
+           wTitleC: '#D62E3A', wLbl: 'Total Balance', wLblBg: '#E8383D' },
   games: { name: '789games', hdrBg: 'linear-gradient(180deg,#BFEFE3,#E4F8F1)', logo: '789<br>GAMES', logoC: '#1F8A5B', menu: false, pillBg: 'rgba(255,255,255,.9)', pillBd: '#8DB8FF', ico: '#3C7BF5', plus: '#8A63F0', rw: '#EE7F12',
-           cardBg: 'linear-gradient(135deg,#4C47F0,#8E5CF7)', cardBd: '0', cardC: '#fff', lbl: 'Available Balance', lblBg: '#F59E2B', dep: '#F2554B', wd: '#22B996', badgeBg: '#FFD84D', badgeC: '#5A3B00' }
+           cardBg: 'linear-gradient(135deg,#4C47F0,#8E5CF7)', cardBd: '0', cardC: '#fff', lbl: 'Available Balance', lblBg: '#F59E2B', dep: '#F2554B', wd: '#22B996', badgeBg: '#FFD84D', badgeC: '#5A3B00',
+           wTitleC: '#1F8A5B', wLbl: 'Total Balance', wLblBg: '#3C7BF5' }
 };
-const START = { lobby: { bingo: 58888, games: 49315.91 }, acct: { games: 49315.91, bingo: 58888 } };
+const START = { lobby: { bingo: 58888, games: 49315.91 }, acct: { games: 49315.91, bingo: 58888 }, wallet: { bingo: 58888, games: 49315.91 } };
+const DELTA = 500;
 const fmt = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 function lobbyHtml(o, k) {
@@ -158,16 +165,34 @@ function acctHtml(o, k) {
     <div class="btns"><span style="background:${p.dep}">Deposit</span><span style="background:${p.wd}">Withdraw</span></div>
   </div></div>`;
 }
+function walletHtml(o, k) {
+  const p = PROD[k];
+  return `<div class="col"><span class="cap">${p.name}</span>
+  <div class="card" data-el="card" style="background:#fff;border:1px solid #E6E0D6;color:#1F1B16;height:170px">
+    <span class="clip" data-el="clip" aria-hidden="true"></span>
+    <span class="fx" data-el="badge" aria-hidden="true" style="inset:0"></span>
+    <div style="display:flex;align-items:center;justify-content:space-between"><strong style="font-size:16px;color:${p.wTitleC}">Wallet</strong><span class="lbl" style="background:${p.wLblBg};align-self:center">${p.wLbl}</span></div>
+    <div class="bal"><span class="sym" data-el="ico">₱<span class="fx" data-el="fx" aria-hidden="true" style="left:-6px;top:2px;width:30px;height:30px"></span></span>
+      <span class="num" data-el="num"></span>
+      <span class="fx" data-el="tag" aria-hidden="true" style="left:190px;top:-18px"></span></div>
+    <div class="btns"><span style="background:${p.dep}">Deposit</span><span style="background:${p.wd}">Withdraw</span></div>
+  </div></div>`;
+}
+const COVER = (id) => `<span class="cover" data-cover="${id}" hidden><span class="pop1" role="dialog" aria-label="Popup covering the balance"><strong>Special Offer</strong><span>This popup covers the balance. The balance went up +₱500.00 behind it.</span><button type="button" data-ok="${id}">Close</button></span></span>`;
+const CTL = (o, g) => `<div class="ctl"><button type="button" data-o="${o}" data-g="${g}" data-m="now">+500 while visible</button><button type="button" class="alt" data-o="${o}" data-g="${g}" data-m="cover">+500 behind a popup</button></div>`;
 function optHtml(o) {
   const d = OPTS[o];
   return `<section class="opt" id="opt${o}">
     <div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;gap:10px"><span class="badgeOpt">Option ${o}</span><h2>${d.title}</h2></div><p class="desc">${d.desc}</p></div>
-    <div style="display:flex;flex-direction:column;gap:12px"><h3>① Game Lobby · Top balance (deposit started from the lobby)</h3>
-      <div class="grid2 stage"><span class="cover" data-cover="${o}-lobby" hidden><span class="pop1" role="dialog" aria-label="Deposit successful"><strong>Deposit successful</strong><span>₱500.00 has been added to your balance.</span><button type="button" data-ok="${o}-lobby">OK</button></span></span><div data-w="${o}-lobby-bingo">${lobbyHtml(o, 'bingo')}</div><div data-w="${o}-lobby-games">${lobbyHtml(o, 'games')}</div></div>
-      <div class="ctl"><button type="button" data-o="${o}" data-g="lobby">Simulate deposit success +500</button></div></div>
-    <div style="display:flex;flex-direction:column;gap:12px"><h3>② Account Center · Balance card (deposit started from the Account Center)</h3>
-      <div class="grid2 stage"><span class="cover" data-cover="${o}-acct" hidden><span class="pop1" role="dialog" aria-label="Deposit successful"><strong>Deposit successful</strong><span>₱1,000.00 has been added to your balance.</span><button type="button" data-ok="${o}-acct">OK</button></span></span><div data-w="${o}-acct-games">${acctHtml(o, 'games')}</div><div data-w="${o}-acct-bingo">${acctHtml(o, 'bingo')}</div></div>
-      <div class="ctl"><button type="button" data-o="${o}" data-g="acct">Simulate deposit success +1,000</button></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px"><h3>① Game Lobby · Top balance</h3>
+      <div class="grid2 stage">${COVER(o + '-lobby')}<div data-w="${o}-lobby-bingo">${lobbyHtml(o, 'bingo')}</div><div data-w="${o}-lobby-games">${lobbyHtml(o, 'games')}</div></div>
+      ${CTL(o, 'lobby')}</div>
+    <div style="display:flex;flex-direction:column;gap:12px"><h3>② Account Center · Balance card</h3>
+      <div class="grid2 stage">${COVER(o + '-acct')}<div data-w="${o}-acct-games">${acctHtml(o, 'games')}</div><div data-w="${o}-acct-bingo">${acctHtml(o, 'bingo')}</div></div>
+      ${CTL(o, 'acct')}</div>
+    <div style="display:flex;flex-direction:column;gap:12px"><h3>③ Wallet page · Balance</h3>
+      <div class="grid2 stage">${COVER(o + '-wallet')}<div data-w="${o}-wallet-bingo">${walletHtml(o, 'bingo')}</div><div data-w="${o}-wallet-games">${walletHtml(o, 'games')}</div></div>
+      ${CTL(o, 'wallet')}</div>
     <div class="spec">${d.spec.map(s => `<div><strong>${s[0]}</strong>${s[1]}</div>`).join('')}</div>
   </section>`;
 }
@@ -218,17 +243,17 @@ const sparks = (cls) => '<span class="ring"></span>' + [0,45,90,135,180,225,270,
 function fire(w, delta) {
   w.tm.forEach(clearTimeout); w.tm = [];
   w.target = Math.round((w.target + delta) * 100) / 100;
-  const { el, o, g } = w, acct = g === 'acct';
+  const { el, o, g } = w, acct = g !== 'lobby', light = g === 'acct' && PROD[w.k].cardC === '#fff';
   ['fx', 'tag', 'clip', 'badge'].forEach((k) => { if (el[k]) el[k].innerHTML = ''; });
   if (o === 'A') {
     el.fx.innerHTML = acct ? coins([-30, -10, -44, -20], 'coinL', 70) : coins([-40, -18, 4, -28, -8], '', 60);
-    if (acct) { restart(el.card, 'glow'); restart(el.num, PROD[w.k].cardC === '#fff' ? 'gainW' : 'gain'); later(w, 520, () => tween(w, 1000)); }
+    if (acct) { restart(el.card, 'glow'); restart(el.num, light ? 'gainW' : 'gain'); later(w, 520, () => tween(w, 1000)); }
     else { restart(el.pill, 'pop'); restart(el.num, 'gain'); later(w, 420, () => tween(w, 800)); }
     later(w, acct ? 2000 : 1700, () => { el.fx.innerHTML = ''; });
   } else if (o === 'B') {
     el.clip.innerHTML = `<span class="shine"${acct ? ' style="animation-duration:900ms"' : ''}></span>`;
     el.tag.innerHTML = acct
-      ? `<span class="tagUp" style="font-size:13px;${w.k === 'games' ? 'background:#FFD84D;color:#5A3B00' : ''}">+₱${fmt(delta)}</span>`
+      ? `<span class="tagUp" style="font-size:13px;${light ? 'background:#FFD84D;color:#5A3B00' : ''}">+₱${fmt(delta)}</span>`
       : `<span class="tagUp">+${fmt(delta)}</span>`;
     restart(el.num, acct ? 'bump' : 'gainG');
     tween(w, acct ? 900 : 700);
@@ -236,18 +261,23 @@ function fire(w, delta) {
   } else {
     el.fx.innerHTML = sparks(acct ? 'sparkL' : '');
     restart(el.ico, 'flip');
-    if (acct) { const p = PROD[w.k]; el.badge.innerHTML = `<span class="okBadge" style="background:${p.badgeBg};color:${p.badgeC}">Deposit successful +₱${fmt(delta)}</span>`; }
+    if (acct) { const p = PROD[w.k]; el.badge.innerHTML = `<span class="okBadge" style="background:${p.badgeBg};color:${p.badgeC}">Balance +₱${fmt(delta)}</span>`; }
     w.val = w.target; setOdo(w, fmt(w.val));
     later(w, acct ? 1900 : 1200, () => { el.fx.innerHTML = ''; if (el.badge) el.badge.innerHTML = ''; });
   }
 }
+const run = (o, g) => Object.values(W).filter((w) => w.o === o && w.g === g).forEach((w) => fire(w, DELTA));
 document.addEventListener('click', (ev) => {
   const b = ev.target.closest('button[data-o]');
-  if (b) { const c = document.querySelector(`[data-cover="${b.dataset.o}-${b.dataset.g}"]`); c.hidden = false; c.querySelector('button').focus(); return; }
+  if (b) {
+    const { o, g, m } = b.dataset;
+    if (m === 'now') { run(o, g); return; }
+    const c = document.querySelector(`[data-cover="${o}-${g}"]`); c.hidden = false; c.querySelector('button').focus(); return;
+  }
   const ok = ev.target.closest('button[data-ok]'); if (!ok) return;
   const [o, g] = ok.dataset.ok.split('-');
   document.querySelector(`[data-cover="${ok.dataset.ok}"]`).hidden = true;
-  setTimeout(() => Object.values(W).filter((w) => w.o === o && w.g === g).forEach((w) => fire(w, g === 'acct' ? 1000 : 500)), 250);
+  setTimeout(() => run(o, g), 250);
 });
 </script>
 </body>
